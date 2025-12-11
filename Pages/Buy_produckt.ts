@@ -17,6 +17,15 @@ export class Buyproduckt {
     readonly phoneNumber: Locator;
     readonly email: Locator;
     readonly proceedPayment: Locator;
+    readonly cdekPvz: Locator;
+    readonly cdekPvzChoose: Locator;
+    readonly cdekPvzpoint: Locator;
+    readonly cdekPvzpButton: Locator;
+    readonly sityVisible: Locator;
+    readonly sityClear: Locator;
+    readonly cdekPostamat: Locator;
+    readonly cdekPostamatChoose: Locator;
+    readonly cdekPostamatpoint: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -37,11 +46,23 @@ export class Buyproduckt {
         this.email = page.locator('//input[@placeholder="Введите почту"]')
         this.proceedPayment = page.getByRole('link', { name: 'Перейти к оплате' });
 
+        this.cdekPvz = page.locator('//label[.//*[@id=\'ID_DELIVERY_ID_89\']]')
+        this.cdekPvzChoose = page.locator('//a[@href=\'javascript:void(0);\']');
+        this.cdekPvzpoint = page.locator('//*[@id=\'PVZ_IVN10\']');
+        this.cdekPvzpButton = page.locator('//*[@id=\'SDEK_button\']');
+
+        this.sityVisible = page.locator('input.bx-ui-sls-fake[placeholder="Введите город ..."]');
+        this.sityClear = page.locator('div.dropdown-block:has(input[name="ORDER_PROP_26"]) div.bx-ui-sls-clear');
+
+        this.cdekPostamat = page.locator('//label[.//*[@id=\'ID_DELIVERY_ID_90\']]')
+        this.cdekPostamatChoose = page.locator('//a[@class=\'SDEK_selectPVZ\']');
+        this.cdekPostamatpoint = page.locator('//*[@id=\'PVZ_IVN17\']');
+
     }
 
     async CdekCourier () {
-        await this.page.goto('https://shop.hawk.ru/catalog/souvenirs/znachki/znachok_zakatnoy_37_mm_2146/')
-        await expect(this.page).toHaveURL('https://shop.hawk.ru/catalog/souvenirs/znachki/znachok_zakatnoy_37_mm_2146/')
+        await this.page.goto('https://shop.hawk.ru/catalog/do_1000/upakovka_29_29_10_uk01991/')
+        await expect(this.page).toHaveURL('https://shop.hawk.ru/catalog/do_1000/upakovka_29_29_10_uk01991/')
         await this.buy.click()
         await expect(this.modal).toBeVisible()
         await this.placeOrder.click()
@@ -59,6 +80,75 @@ export class Buyproduckt {
         await this.Surname.fill('Тестов')
         await this.phoneNumber.fill('9999999999')
         await this.email.fill('test@mail.ru')
-        // await this.proceedPayment.click()
+        await this.proceedPayment.click()
     }
+    async CdekPvz () {
+        await this.page.goto('https://shop.hawk.ru/catalog/do_1000/upakovka_29_29_10_uk01991/')
+        await expect(this.page).toHaveURL('https://shop.hawk.ru/catalog/do_1000/upakovka_29_29_10_uk01991/')
+        await this.buy.click()
+        await expect(this.modal).toBeVisible()
+        await this.placeOrder.click()
+        await expect(this.page).toHaveURL('https://shop.hawk.ru/personal/cart/')
+        await this.applyWithoutDiscounts.click()
+        await expect(this.page).toHaveURL('https://shop.hawk.ru/personal/order/')
+        // Используйте waitForLoadState вместо waitForTimeout
+        await this.page.waitForLoadState('networkidle');
+
+        //Введите адрес и контактные данные
+        await this.name.fill('Тест')
+        await this.Surname.fill('Тестов')
+        await this.phoneNumber.fill('9999999999')
+        await this.email.fill('test@mail.ru')
+
+        await this.cdekPvz.click()
+
+        await this.cdekPvzChoose.waitFor({ state: 'visible', timeout: 10000 });
+        await this.cdekPvzChoose.click()
+
+        await this.cdekPvzpoint.waitFor({ state: 'visible' });
+        await this.cdekPvzpoint.click()
+
+        await this.cdekPvzpButton.waitFor({ state: 'visible' });
+        await this.cdekPvzpButton.click()
+
+        await expect(this.page.getByText('ул. Лежневская, 164')).toBeVisible()
+        await this.proceedPayment.click()
+    }
+
+    async CdekPostamat () {
+        await this.page.goto('https://shop.hawk.ru/catalog/do_1000/upakovka_29_29_10_uk01991/');
+        await expect(this.page).toHaveURL('https://shop.hawk.ru/catalog/do_1000/upakovka_29_29_10_uk01991/');
+        await this.buy.click();
+        await expect(this.modal).toBeVisible();
+        await this.placeOrder.click();
+        await expect(this.page).toHaveURL('https://shop.hawk.ru/personal/cart/');
+        await this.applyWithoutDiscounts.click();
+        await expect(this.page).toHaveURL('https://shop.hawk.ru/personal/order/');
+
+        // Используйте waitForLoadState вместо waitForTimeout
+        await this.page.waitForLoadState('networkidle');
+
+        // Введите адрес и контактные данные
+        await this.name.fill('Тест');
+        await this.Surname.fill('Тестов');
+        await this.phoneNumber.fill('9999999999');
+        await this.email.fill('test@mail.ru');
+
+        await this.cdekPostamat.click();
+
+        // Ждем появления элемента
+        await this.cdekPostamatChoose.waitFor({ state: 'visible', timeout: 10000 });
+        await this.cdekPostamatChoose.click();
+
+        await this.cdekPostamatpoint.waitFor({ state: 'visible' });
+        await this.cdekPostamatpoint.click();
+
+        await this.cdekPvzpButton.waitFor({ state: 'visible' });
+        await this.cdekPvzpButton.click();
+
+        await expect(this.page.getByText('проспект Текстильщиков, 3Б')).toBeVisible();
+
+        await this.proceedPayment.click();
+    }
+
 }
