@@ -1,7 +1,8 @@
 import {Buyproduckt} from '../../Pages/Buy_produckt'
 import {test} from "@playwright/test";
 import {city} from "../../helpers/yourCity";
-import {loginAn} from "../../helpers/authorization";
+import {loginAn, loginQa} from "../../helpers/authorization";
+import {buyContent} from "../../helpers/buyproduckt";
 
 test.describe('Покупка товара', () => {
     test.setTimeout(60000);
@@ -11,14 +12,28 @@ test.describe('Покупка товара', () => {
     });
     test('СДЭК (Курьер. Не авторизованный)', async ({ page }) => {
         await city(page);
+        await buyContent(page)
         await Buy_Produckt.CdekCourier();
     });
     test('СДЭК (ПВЗ). Не авторизованный)', async ({ page }) => {
         await city(page);
+        await buyContent(page)
         await Buy_Produckt.CdekPvz();
     });
     test('СДЭК (Постамат). Не авторизованный)', async ({ page }) => {
         await city(page);
+        await buyContent(page)
         await Buy_Produckt.CdekPostamat();
+    });
+    test('Почта курьером. Не авторизованный', async ({ page }) => {
+        await city(page);
+        await buyContent(page)
+        test.setTimeout(60000);
+        await Buy_Produckt.PostCourier();
+    });
+    test('Самовывоз. Авторизованный', async ({ page }) => {
+        await loginQa(page);
+        test.setTimeout(60000);
+        await Buy_Produckt.Pickup();
     });
 });
