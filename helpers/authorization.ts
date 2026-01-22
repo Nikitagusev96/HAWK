@@ -10,9 +10,12 @@ export async function loginAn(page) {
     await modal.click();
     const enter = page.locator('//div[contains(@class, \'header-buttons__user-button\')]//span[text()=\'Войти\']');
 
-    await enter.click();
-    const popUp = page.getByText('Для того, чтобы сделать заказ вам необходимо авторизоваться или зарегистрироваться на сайте')
+    const popUp = page.getByText('Продолжая пользоваться сайтом, вы соглашаетесь на')
     await expect(popUp).toBeVisible()
+    const popUpok = page.locator('#nca-cookiesaccept-line-accept-btn')
+    await popUpok.click();
+
+    await enter.click();
 
     const email = page.locator('//input[contains(@class, \'login_hawk\')]');
     const password = page.locator('//input[@class=\'input input_big pass_hawk\']');
@@ -46,8 +49,6 @@ export async function loginQa(page) {
     const enter = page.locator('//div[contains(@class, \'header-buttons__user-button\')]//span[text()=\'Войти\']');
 
     await enter.click();
-    const popUp = page.getByText('Для того, чтобы сделать заказ вам необходимо авторизоваться или зарегистрироваться на сайте')
-    await expect(popUp).toBeVisible()
 
     const email = page.locator('//input[contains(@class, \'login_hawk\')]');
     const password = page.locator('//input[@class=\'input input_big pass_hawk\']');

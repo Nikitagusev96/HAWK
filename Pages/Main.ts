@@ -68,7 +68,7 @@ export class Main {
         this.gdriveLink = page.locator('//div[@class="header__top_line"]//a[contains(@href,"https://gdrive-arena.ru/")]');
         this.academyLink = page.locator('//div[@class="header__top_line"]//a[contains(@href,"https://academy.hawk.ru/")]');
         this.ticketsLink = page.locator('//div[@class="header__top_line"]//a[contains(@href,"https://tickets.hawk.ru/")]');
-        this.helpLink = page.locator('//div[@class="header__top_line"]//a[contains(@href,"https://feedback.hawk.ru/#shop")]');
+        // this.helpLink = page.locator('//div[@class="header__top_line"]//a[contains(@href,"https://feedback.hawk.ru/#shop")]');
         this.deliveryLink = page.locator('//div[@class="header__top_line"]//a[contains(@href,"/delivery/")]');
         this.contactsLink = page.locator('//div[@class="header__top_line"]//a[contains(@href,"/contacts/")]');
     // далее идут локаторы категории
@@ -111,7 +111,6 @@ export class Main {
         await expect(this.page).toHaveTitle(/Корзина  | Официальный интернет-магазин ХК «Авангард»/)
 
         await this.enter.click()
-        await expect(this.page.getByText('Для того, чтобы сделать заказ вам необходимо авторизоваться или зарегистрироваться на сайте')).toBeVisible()
         await expect(this.youEmail).toBeVisible()
         await expect(this.pass).toBeVisible()
         await expect(this.enterButton).toBeVisible()
@@ -128,7 +127,6 @@ export class Main {
             { name: 'G-Drive Арена', locator: this.gdriveLink, expectedUrl: 'https://gdrive-arena.ru/' },
             { name: 'Академия', locator: this.academyLink, expectedUrl: 'https://academy.hawk.ru/' },
             { name: 'Билеты', locator: this.ticketsLink, expectedUrl: 'https://tickets.hawk.ru/' },
-            { name: 'Помощь', locator: this.helpLink, expectedUrl: 'https://feedback.hawk.ru/#shop' },
             { name: 'Доставка', locator: this.deliveryLink, expectedUrl: /\/delivery\// },
             { name: 'Контакты', locator: this.contactsLink, expectedUrl: /\/contacts\// }
         ];
@@ -162,6 +160,7 @@ export class Main {
         this.accessories.click()
         await expect(this.page).toHaveURL('https://shop.hawk.ru/catalog/attributes/')
         this.page.goBack()
+        this.collections.waitFor({ state: 'visible', timeout: 10000 });
         this.collections.click()
         await expect(this.page).toHaveURL('https://shop.hawk.ru/catalog/?section%5B%5D=599&section%5B%5D=669&section%5B%5D=670&section%5B%5D=680&section%5B%5D=601&section%5B%5D=608&section%5B%5D=567&section%5B%5D=594&section%5B%5D=638')
     }

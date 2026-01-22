@@ -16,8 +16,8 @@ export async function buyContent(page) {
     const phoneNumber = page.locator('//input[@placeholder="912 345-67-89"]')
     const email = page.locator('//input[@placeholder="Введите почту"]')
 
-    await page.goto('https://shop.hawk.ru/catalog/do_1000/upakovka_29_29_10_uk01991/');
-    await expect(page).toHaveURL('https://shop.hawk.ru/catalog/do_1000/upakovka_29_29_10_uk01991/')
+    await page.goto('https://shop.hawk.ru/catalog/souvenirs/podarochnye_pakety/podarochnyy_paket_500_400_120_krasn/');
+    await expect(page).toHaveURL('https://shop.hawk.ru/catalog/souvenirs/podarochnye_pakety/podarochnyy_paket_500_400_120_krasn/')
     await buy.click()
     await expect(modal).toBeVisible()
     await placeOrder.click()
