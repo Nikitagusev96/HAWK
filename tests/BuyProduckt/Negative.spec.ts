@@ -1,6 +1,6 @@
 import {Buyproduckt} from '../../Pages/Buy_produckt'
 import {test} from "@playwright/test";
-import {city} from "../../helpers/yourCity";
+import {city, city_ivanovo} from "../../helpers/yourCity";
 import {loginAn, loginQa} from "../../helpers/authorization";
 import {buyContent} from "../../helpers/buyproduckt";
 
@@ -11,7 +11,7 @@ test.describe('Валидация ошибок', () => {
         Buy_Produckt = new Buyproduckt(page);
     });
     test('СДЭК (Курьер. Пустое поле индекс)', async ({ page }) => {
-        await city(page);
+        await city_ivanovo(page);
         await buyContent(page)
         await Buy_Produckt.CourierIndex();
     });
