@@ -36,4 +36,10 @@ test.describe('Покупка товара', () => {
         test.setTimeout(60000);
         await Buy_Produckt.Pickup();
     });
+    test('Самовывоз Арена.Не Авторизованный', async ({ page }) => {
+        test.setTimeout(60000);
+        await city(page);
+        await Buy_Produckt.Pickup_arena();
+    });
 });
+

@@ -26,6 +26,7 @@ export class Buyproduckt {
     readonly sityClear: Locator;
     readonly dropDown: Locator;
     readonly pickup: Locator;
+    readonly pickupArena: Locator;
 
     readonly cdekPostamat: Locator;
     readonly cdekPostamatChoose: Locator;
@@ -63,10 +64,11 @@ export class Buyproduckt {
         this.sityVisible = page.locator('input.bx-ui-sls-fake[placeholder="Введите город ..."]');
         this.sityClear = page.locator('div.dropdown-block:has(input[name="ORDER_PROP_26"]) div.bx-ui-sls-clear');
         this.pickup = page.locator('//label[.//*[@id=\"ID_DELIVERY_ID_103"\]]');
+        this.pickupArena = page.locator('//label[.//*[@id=\"ID_DELIVERY_ID_118"\]]');
 
         this.cdekPostamat = page.locator('//label[.//*[@id=\'ID_DELIVERY_ID_90\']]')
         this.cdekPostamatChoose = page.locator('//a[@class=\'SDEK_selectPVZ\']');
-        this.cdekPostamatpoint = page.locator('//*[@id=\'PVZ_IVN17\']');
+        this.cdekPostamatpoint = page.locator('//*[@id=\'PVZ_IVN30\']');
 
         this.postCourier = page.locator('//label[.//*[@id=\'ID_DELIVERY_ID_108\']]');
         this.proceedButton = page.getByRole('button', { name: 'Перейти к оформлению' });
@@ -131,7 +133,7 @@ export class Buyproduckt {
         await this.cdekPvzpButton.waitFor({ state: 'visible' });
         await this.cdekPvzpButton.click();
 
-        await expect(this.page.getByText('проспект Текстильщиков, 3Б')).toBeVisible();
+        await expect(this.page.getByText('ул. Богдана Хмельницкого, 17')).toBeVisible();
 
         await this.proceedPayment.click();
     }
@@ -181,7 +183,37 @@ export class Buyproduckt {
         await this.phoneNumber.fill('9999999999')
         await this.email.fill('test@mail.ru')
         await this.proceedPayment.click()
+    }
+    async Pickup_arena () {
+        await this.page.goto('https://shop.hawk.ru/catalog/heritage_collection/sviter_khokkeynyy_igrovoy_klassicheskiy_retro_93/');
+        await expect(this.page).toHaveURL('https://shop.hawk.ru/catalog/heritage_collection/sviter_khokkeynyy_igrovoy_klassicheskiy_retro_93/');
+        await this.buy.click();
+        await expect(this.modal).toBeVisible();
+        await this.placeOrder.click();
+        await expect(this.page).toHaveURL('https://shop.hawk.ru/personal/cart/');
 
+        await this.applyWithoutDiscounts.click();
+
+        await expect(this.page).toHaveURL('https://shop.hawk.ru/personal/order/');
+        await this.page.waitForTimeout(6000);
+
+        await expect(this.sityVisible).toBeVisible();
+        await this.sityClear.click();
+        await this.sityVisible.fill('Омск');
+        await this.sityVisible.waitFor({ state: 'visible' });
+
+        await this.dropDown.waitFor({ state: 'visible' });
+        await this.dropDown.click()
+
+        await this.pickupArena.waitFor({state: 'visible'});
+        await this.pickupArena.click();
+
+        //Введите адрес и контактные данные
+        await this.name.fill('Тест')
+        await this.Surname.fill('Тестов')
+        await this.phoneNumber.fill('9999999999')
+        await this.email.fill('test@mail.ru')
+        await this.proceedPayment.click()
     }
     async CourierIndex() {
         // Заполняем все КРОМЕ индекса

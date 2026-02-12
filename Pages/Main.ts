@@ -323,22 +323,18 @@ export class Main {
         await this.serch.fill('Шарф')
         await this.serchIkon.click()
         await expect(this.page.getByText('Категории')).toBeVisible()
-
     }
     async searchRandom(){
         await this.serch.click()
         await this.serch.fill('no valid')
         await this.serchIkon.click()
         await expect(this.page.getByText('По вашему запросу товары не найдены')).toBeVisible()
-
     }
     async searchDell(){
         await this.serch.click()
         await this.serch.fill('no valid')
         await this.serchClear.click()
         await expect(this.serch).toBeVisible()
-
-
     }
 }
 
