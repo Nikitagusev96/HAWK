@@ -21,7 +21,7 @@ test.describe('Покупка товара', () => {
         await Buy_Produckt.CdekPvz();
     });
     test('СДЭК (Постамат). Не авторизованный)', async ({ page }) => {
-        await city_ivanovo(page);
+        await city(page);
         await buyContent(page)
         await Buy_Produckt.CdekPostamat();
     });

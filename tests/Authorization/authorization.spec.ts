@@ -26,8 +26,8 @@ test('hhwk site is open', async ({ page }) => {
     await expect(forgotPassword).toBeVisible()
     await expect(registration).toBeVisible()
 
-    await email.fill('an@artwot.ru');
-    await password.fill('Artwot123Shop!');
+    await email.fill('login');
+    await password.fill('password');
     await enterPopUp.click()
     // Ждем закрытия попапа
     await page.locator('#popup-login').waitFor({ state: 'hidden' });
